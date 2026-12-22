@@ -5,7 +5,7 @@
   var E='https://yvan.love/',HERE=location.href.split('?')[0].replace(/[^/]*$/,'');
   fetch(E+'index.html?t='+Math.floor(Date.now()/60000),{cache:'no-cache'}).then(function(r){return r.text()}).then(function(h){
     h=h.replace(/(src|href)="(?!https?:|#|data:|\/\/|mailto:)([^"]+)"/g,'$1="'+E+'$2"');
-    h=h.replace('</head>','<style>body>*:not(.wr):not(.ll-modal):not([class*=toast]):not(script){visibility:hidden!important}<\/style></head>').replace('</body>','<script src="'+HERE+'write.js"><\/script></body>');
+    h=h.replace('</head>','<style>body>*:not(.wr):not(.ll-modal):not([class*=toast]):not(script){visibility:hidden!important}.wr .wr-body [style*="#000"],.wr .wr-body [style*="rgb(0, 0, 0)"]{color:inherit!important}<\/style></head>').replace('</body>','<script src="'+HERE+'write.js"><\/script></body>');
     document.open();document.write(h);document.close();
   }).catch(function(){parent.postMessage({wr:'fail'},location.origin)});
 })();
